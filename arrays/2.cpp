@@ -1,0 +1,27 @@
+// leetcode : rotate array 
+#include<iostream>
+#include<vector>
+class Solution{
+    public : 
+    void helper(vector<int>&v,int st , int end){
+        while(st<=end){
+            int temp = v[st]; 
+            v[st]=v[end]; 
+            v[end]=temp;
+            st++; 
+            end--; 
+        }
+
+
+    }
+
+    void rotate(vector<int>&nums , int k){
+        int n = nums.size(); 
+        k = k%n ;
+        helper(nums , 0 , n-k-1);
+        helper(nums , n-k, n-1);
+        helper(nums , 0 , n-1);
+    }
+
+    
+};
